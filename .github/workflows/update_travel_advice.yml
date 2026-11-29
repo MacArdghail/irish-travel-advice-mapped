@@ -39,6 +39,10 @@ jobs:
         run: |
           python compare_travel_advice.py
 
+      - name: Update sitemap lastmod
+        run: |
+          python update_sitemap.py
+
       - name: Commit changes
         run: |
           git add .

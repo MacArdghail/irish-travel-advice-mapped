@@ -1,9 +1,10 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { RouterOutlet, RouterLink, Router, NavigationEnd } from '@angular/router';
+import { RouterOutlet, RouterLink, Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { TranslatePipe } from './translate.pipe';
 import { TranslateService } from './translate.service';
+import { SeoService, SeoData } from './seo.service';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,8 @@ export class App {
   constructor(
     private translateService: TranslateService,
     private router: Router,
+    private route: ActivatedRoute,
+    private seo: SeoService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     this.currentLang = this.translateService.getCurrentLang();
@@ -26,6 +29,12 @@ export class App {
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       this.isUpdatesPage = event.urlAfterRedirects === '/updates';
+
+      // Per-page title, description and canonical (see app.routes.ts)
+      let r = this.route.snapshot;
+      while (r.firstChild) r = r.firstChild;
+      const seo = r.data['seo'] as SeoData | undefined;
+      if (seo) this.seo.set(seo);
     });
   }
 
