@@ -92,6 +92,11 @@
   .dfa-full { display: none; }
   .dfa-short { display: inline; }
   .brand-name { font-size: 1.7rem; }
+  /* On phones both links are plain text of the same weight, so neither outweighs the logo */
+  .header-actions { gap: 1.6rem; }
+  .nav-link { color: var(--ink); font-weight: 600; }
+  .visit-dfa { border: none; padding: 0.6rem 0; background: none; gap: 0.4rem; }
+  .visit-dfa:hover { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 }
 
 /* Footer */
