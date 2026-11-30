@@ -1,9 +1,9 @@
 {
   "levels": {
-    "normal-precautions": "Normal Precautions",
-    "high-degree-of-caution": "High Degree of Caution",
-    "avoid-non-essential-travel": "Avoid Non-Essential Travel",
-    "do-not-travel": "Do Not Travel"
+    "normal-precautions": "Normal precautions",
+    "high-degree-of-caution": "High degree of caution",
+    "avoid-non-essential-travel": "Avoid non-essential travel",
+    "do-not-travel": "Do not travel"
   },
   "ui": {
     "search-placeholder": "Search for a country...",
@@ -32,8 +32,9 @@
     "map-disclaimer-suffix": "used and should not be interpreted as political statements regarding territorial recognition or sovereignty.",
     "copyright": "© 2026 Irish Travel Advice Mapped. Not an official government website.",
     "made-with": "Made with ❤️ from 🇮🇪 by",
-    "view-official-advice": "View Official Advice",
+    "view-official-advice": "Read the DFA's advice",
     "visit-ireland": "Visit Ireland.ie",
+    "ireland-note": "Home. The DFA's travel advice covers destinations outside Ireland.",
     "no-advisory-data": "No advisory data",
     "updates-title": "Advisory Updates",
     "updates-subtitle": "A log of all changes to Irish DFA travel advisories over time.",

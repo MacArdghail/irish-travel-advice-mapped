@@ -1,12 +1,11 @@
 import { Component, ChangeDetectorRef, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslatePipe } from '../translate.pipe';
 import { TranslateService } from '../translate.service';
 import { UpdatesService, UpdateEntry } from '../updates.service';
 
 @Component({
   selector: 'app-updates',
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './updates.html',
   styleUrl: './updates.css'
@@ -34,6 +33,25 @@ export class UpdatesComponent {
         this.cdr.markForCheck();
       }
     });
+  }
+
+  readonly levels = ['normal-precautions', 'high-degree-of-caution', 'avoid-non-essential-travel', 'do-not-travel'];
+
+  totalChanges(): number {
+    return this.updates.reduce((n, e) => n + e.changes.length, 0);
+  }
+
+  /** 'eased', 'stricter', 'added' or 'removed' */
+  directionKey(change: { from: string | null; to: string | null }): string {
+    if (!change.from) return 'added';
+    if (!change.to) return 'removed';
+    return this.levels.indexOf(change.to) < this.levels.indexOf(change.from) ? 'eased' : 'stricter';
+  }
+
+  /** Plain-English label for the direction of a change */
+  direction(change: { from: string | null; to: string | null }): string {
+    const labels: Record<string, string> = { eased: 'Eased', stricter: 'Stricter', added: 'New', removed: 'Removed' };
+    return labels[this.directionKey(change)] ?? '';
   }
 
   getStatusClass(status: string | null): string {

@@ -1,46 +1,57 @@
 <header class="header">
-  <h1 routerLink="/">{{ 'ui.site-title' | translate }}</h1>
-  <div class="header-actions">
-    @if (isUpdatesPage) {
-      <a class="updates-link" routerLink="/">{{ 'ui.map-link' | translate }}</a>
-    } @else {
-      <a class="updates-link" routerLink="/updates">{{ 'ui.updates-link' | translate }}</a>
-    }
-    <!-- <button class="language-toggle" (click)="switchLanguage(currentLang === 'en' ? 'ga' : 'en')">
-      {{ currentLang === 'en' ? 'Gaeilge' : 'English' }}
-    </button> -->
-    <button class="visit-dfa" (click)="openDFAWebsite()">
-      <span class="dfa-full">{{ 'ui.visit-dfa' | translate }}</span>
-      <span class="dfa-short">{{ 'ui.visit-dfa-short' | translate }}</span>
-    </button>
+  <div class="header-inner">
+    <a class="brand" routerLink="/" aria-label="Travelmap.ie home">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="dot normal"></span><span class="dot caution"></span><span class="dot avoid"></span><span class="dot do-not"></span>
+      </span>
+      <span class="brand-name">Travelmap.ie</span>
+    </a>
+    <nav class="header-actions">
+      @if (isUpdatesPage) {
+        <a class="nav-link" routerLink="/">{{ 'ui.map-link' | translate }}</a>
+      } @else {
+        <a class="nav-link" routerLink="/updates">Recent changes</a>
+      }
+      <!-- <button class="language-toggle" (click)="switchLanguage(currentLang === 'en' ? 'ga' : 'en')">
+        {{ currentLang === 'en' ? 'Gaeilge' : 'English' }}
+      </button> -->
+      <button class="visit-dfa" (click)="openDFAWebsite()">
+        <span class="dfa-full">DFA travel advice</span>
+        <span class="dfa-short">DFA</span>
+        <svg class="external" aria-hidden="true" viewBox="0 0 12 12" width="11" height="11"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </nav>
   </div>
 </header>
 
 <router-outlet />
 
 <footer class="footer">
-  <div class="footer-content">
-    <div class="footer-left">
-      <h3>{{ 'ui.site-title' | translate }}</h3>
-      <p>{{ 'ui.footer-description' | translate }}</p>
+  <div class="footer-inner">
+    <div class="footer-about">
+      <p class="footer-title">About this site</p>
+      <p>
+        Travelmap.ie is an independent site, not run by or affiliated with the Department of Foreign Affairs.
+        Every night it reads the DFA's published travel advice and shows it on one map. The DFA's own pages
+        are the authority: always read the full advice at
+        <a href="https://www.ireland.ie/en/dfa/overseas-travel/advice/?source=travelmap.ie" target="_blank" rel="noopener noreferrer">ireland.ie</a>
+        before you travel.
+      </p>
+      <p class="footer-small">
+        The countries and territories listed are those designated by the
+        <a href="https://www.ireland.ie/en/dfa/overseas-travel/advice/?source=travelmap.ie" target="_blank" rel="noopener noreferrer">Irish Department of Foreign Affairs</a>
+        and do not represent a personal political position. Borders come from
+        <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
+        (via the <a href="https://github.com/datasets/geo-countries" target="_blank" rel="noopener noreferrer">geo-countries</a> dataset)
+        and, for France and its overseas regions,
+        <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener noreferrer">france-geojson</a>.
+        They should not be read as statements about territorial recognition or sovereignty.
+      </p>
     </div>
-    <div class="footer-right">
-      <a href="https://github.com/MacArdghail/traveladvicemap" target="_blank" rel="noopener noreferrer" aria-label="Visit project on GitHub">{{ 'ui.github' | translate }}</a>
+    <div class="footer-meta">
+      <p>Made with ❤️ from 🇮🇪 by <a href="https://github.com/MacArdghail" target="_blank" rel="noopener noreferrer">@MacArdghail</a></p>
+      <p><a href="https://github.com/MacArdghail/irish-travel-advice-mapped" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p>
+      <p>© 2026 Travelmap.ie. Not an official government website.</p>
     </div>
-  </div>
-  <div class="disclaimer">
-    <strong>{{ 'ui.disclaimer-title' | translate }}</strong> {{ 'ui.disclaimer-text' | translate }}
-    <a href="https://www.ireland.ie/en/dfa/overseas-travel/advice/?source=travelmap.ie" target="_blank" rel="noopener noreferrer">{{ 'ui.disclaimer-link-text' | translate }}</a>
-    {{ 'ui.before-travel' | translate }}
-    <br><br>
-    {{ 'ui.map-disclaimer-prefix' | translate }}
-    <a href="https://www.ireland.ie/en/dfa/overseas-travel/advice/?source=travelmap.ie" target="_blank" rel="noopener noreferrer">{{ 'ui.map-disclaimer-dfa' | translate }}</a>
-    {{ 'ui.map-disclaimer-middle' | translate }}
-    <a href="https://github.com/datasets/geo-countries" target="_blank" rel="noopener noreferrer">{{ 'ui.map-disclaimer-geojson' | translate }}</a>
-    {{ 'ui.map-disclaimer-suffix' | translate }}
-  </div>
-  <div class="footer-bottom">
-    <p>{{ 'ui.copyright' | translate }}</p>
-    <p>{{ 'ui.made-with' | translate }} <a class="MacArdghail" href="https://github.com/MacArdghail" target="_blank" rel="noopener noreferrer" aria-label="Visit developer's GitHub profile">@MacArdghail</a></p>
   </div>
 </footer>

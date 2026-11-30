@@ -52,14 +52,14 @@ export function getCountrySlug(countryName: string): string {
 export function getMarkerColor(status: string): string {
   switch (status) {
     case 'normal-precautions':
-      return '#00ba42';
+      return '#2a9d6a';
     case 'high-degree-of-caution':
-      return '#ffc300';
+      return '#e8b416';
     case 'avoid-non-essential-travel':
-      return '#f07400';
+      return '#e06d1a';
     case 'do-not-travel':
-      return '#f00000';
+      return '#c7362e';
     default:
-      return '#cccccc';
+      return '#d5dbd9';
   }
 }

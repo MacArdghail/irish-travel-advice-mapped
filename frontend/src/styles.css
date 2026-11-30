@@ -1,6 +1,48 @@
 /* You can add global styles to this file, and also import other style files */
 @import 'leaflet/dist/leaflet.css';
 
+/* Atkinson Hyperlegible Next, Braille Institute, SIL Open Font License 1.1 (see /fonts/AtkinsonHyperlegibleNext-OFL.txt).
+   Chosen because it was designed for maximum legibility: people use this site to check something important, often on a phone. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Base */
+  --paper: #ffffff;
+  --surface: #f3f6f5;   /* cool, slightly green-grey: calm, not cream */
+  --ink: #16212b;       /* slate, like the print on a boarding pass */
+  --muted: #56626d;
+  --line: #dbe2e0;
+
+  /* The four DFA levels: the only strong colours on the page */
+  --normal: #2a9d6a;
+  --caution: #e8b416;
+  --avoid: #e06d1a;
+  --do-not: #c7362e;
+  --normal-tint: #e4f3ec;
+  --caution-tint: #fcf4d9;
+  --avoid-tint: #fbe9dc;
+  --do-not-tint: #f8e3e1;
+
+  --font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 10px;
+  --max: 1080px;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -9,4 +51,55 @@
 
 html {
   font-size: 62.5%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Leaflet popups in the site's type */
+.leaflet-container {
+  background: var(--surface);
+  font-family: var(--font);
+  font-size: 1.4rem;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(22, 33, 43, 0.16);
+}
+.leaflet-popup-content a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }
