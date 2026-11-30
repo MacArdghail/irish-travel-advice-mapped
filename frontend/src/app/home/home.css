@@ -63,6 +63,26 @@
   width: 100%;
 }
 
+/* Full screen on phones. iPhones can't put a page element into real full screen,
+   so the map service adds this class and the map covers the window instead. */
+.map.map-fullscreen-fallback {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  z-index: 9999 !important;
+  border-radius: 0 !important;
+}
+/* Lift the whole map frame above the sticky header while it's full screen */
+.map-container:has(.map-fullscreen-fallback) {
+  z-index: 2000;
+  overflow: visible;
+}
+
 .map-foot {
   margin-top: 1.6rem;
   display: flex;
