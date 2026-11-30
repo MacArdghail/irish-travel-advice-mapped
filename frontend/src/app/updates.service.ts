@@ -20,6 +20,6 @@ export class UpdatesService {
   constructor(private http: HttpClient) {}
 
   getUpdates(): Observable<UpdateEntry[]> {
-    return this.http.get<UpdateEntry[]>('/travel_updates.json');
+    return this.http.get<UpdateEntry[]>('https://raw.githubusercontent.com/MacArdghail/irish-travel-advice-mapped/main/frontend/public/travel_updates.json');
   }
 }

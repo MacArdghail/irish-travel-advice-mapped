@@ -11,7 +11,7 @@ export class TravelDataService {
   private metadata$: Observable<{ lastUpdated: string }>;
 
   constructor(private http: HttpClient) {
-    this.countries$ = this.http.get<{ [key: string]: string }>('/travel_advice.json').pipe(
+    this.countries$ = this.http.get<{ [key: string]: string }>('https://raw.githubusercontent.com/MacArdghail/irish-travel-advice-mapped/main/frontend/public/travel_advice.json').pipe(
       map(data => Object.entries(data)
         .map(([slug, status]) => ({ slug, status }))
         .sort((a, b) => a.slug.localeCompare(b.slug))
@@ -19,7 +19,7 @@ export class TravelDataService {
       shareReplay(1)
     );
 
-    this.metadata$ = this.http.get<{ lastUpdated: string }>('/metadata.json').pipe(
+    this.metadata$ = this.http.get<{ lastUpdated: string }>('https://raw.githubusercontent.com/MacArdghail/irish-travel-advice-mapped/main/frontend/public/metadata.json').pipe(
       shareReplay(1)
     );
   }
