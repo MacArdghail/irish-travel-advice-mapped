@@ -23,7 +23,10 @@ jobs:
 
       - name: Scrape travel advice
         run: |
-          python travel_advice.py > frontend/public/travel_advice.json
+          # Read yesterday's file before replacing it: pages that fail today keep yesterday's level.
+          # If too many fail, the script exits with an error, the move never happens and nothing is committed.
+          python travel_advice.py frontend/public/travel_advice.json > /tmp/travel_advice.json
+          mv /tmp/travel_advice.json frontend/public/travel_advice.json
 
       - name: Archive daily snapshot
         run: |
